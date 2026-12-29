@@ -31,7 +31,7 @@ const now = new Date()
 const week = ['日', '一', '二', '三', '四', '五', '六']
 const dateLabel = `${now.getMonth() + 1}月${now.getDate()}日 星期${week[now.getDay()]}`
 
-const query = computed(() => String(route.query.q ?? '').trim().toLowerCase())
+const query = computed(() => String(route.query.q ?? '').trim())
 const activeCategory = ref('all')
 const chartSort = ref<ChartSort>('popularity')
 
@@ -40,7 +40,7 @@ function matches(item: Title, q: string): boolean {
   return [item.name, item.originalName, item.romaji, item.author, ...item.tags]
     .join(' ')
     .toLowerCase()
-    .includes(q)
+    .includes(q.toLowerCase())
 }
 
 function inCategory(item: Title): boolean {
@@ -243,7 +243,6 @@ const hasResult = computed(() => filteredTitles.value.length > 0)
 
 .page-date {
   font: var(--text-callout);
-  text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
   margin-top: 2px;
@@ -298,6 +297,11 @@ const hasResult = computed(() => filteredTitles.value.length > 0)
   text-align: center;
   font: var(--text-body);
   color: var(--text-secondary);
+}
+
+.page-date,
+.no-result {
+  overflow-wrap: anywhere;
 }
 
 /* ---------------- 编辑精选 ---------------- */

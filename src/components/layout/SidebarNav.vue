@@ -1,12 +1,13 @@
 <script setup lang="ts">
 /**
  * 侧边栏 —— 沿用苹果 Navigation 组件结构：
- *  - ≥484px：常驻左栏（logo + 搜索 + 导航项，图标 24px 蓝色 keyColor）
- *  - <484px：顶部栏（汉堡菜单 + logo），点汉堡弹出全屏菜单
+ *  - ≥680px：常驻左栏（logo + 搜索 + 导航项，图标 24px 蓝色 keyColor）
+ *  - <680px：顶部栏（汉堡菜单 + logo），点汉堡弹出全屏菜单
  *  - 搜索框：输入关键字回车 → 跳转 /store?q=xxx 由作品货架过滤
  */
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useViewport } from '../../composables/useViewport'
 import { siteName } from '../../data/titles'
 
 /**
@@ -22,6 +23,7 @@ function setCollapsed(value: boolean) {
 }
 
 const router = useRouter()
+const route = useRoute()
 const searchQuery = ref('')
 const items = [
   { to: '/store', label: '作品商店', icon: 'store' },
@@ -29,17 +31,27 @@ const items = [
 ]
 
 const menuOpen = ref(false)
+const { sidebarHidden } = useViewport()
+
+watch(() => route.fullPath, () => {
+  searchQuery.value = String(route.query.q ?? '')
+  menuOpen.value = false
+}, { immediate: true })
+
+// 旋转或扩大窗口后，移除传送到 body 的手机菜单。
+watch(sidebarHidden, (hidden) => {
+  if (!hidden) menuOpen.value = false
+})
 
 function submitSearch() {
   const q = searchQuery.value.trim()
-  if (!q) return
-  router.push({ path: '/store', query: { q } })
+  router.push({ path: '/store', query: q ? { q } : {} })
   menuOpen.value = false
 }
 </script>
 
 <template>
-  <!-- 常驻侧栏（≥484px），可手动收起为图标轨道 -->
+  <!-- 常驻侧栏（≥680px），可手动收起为图标轨道 -->
   <aside class="sidebar" :class="{ collapsed }">
     <div class="logo-row">
       <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -131,7 +143,7 @@ function submitSearch() {
     </div>
   </aside>
 
-  <!-- 顶部栏（<484px） -->
+  <!-- 顶部栏（<680px） -->
   <div class="topbar">
     <button class="menu-btn" aria-label="打开菜单" @click="menuOpen = true">
       <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -148,10 +160,10 @@ function submitSearch() {
     </span>
   </div>
 
-  <!-- 全屏菜单（<484px） -->
+  <!-- 全屏菜单（<680px） -->
   <Teleport to="body">
     <Transition name="menu">
-      <div v-if="menuOpen" class="overlay">
+      <div v-if="menuOpen" class="overlay" @keydown.esc="menuOpen = false">
         <div class="overlay-header">
           <button class="menu-btn" aria-label="关闭菜单" @click="menuOpen = false">
             <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -208,8 +220,8 @@ function submitSearch() {
   display: none;
 }
 
-/* ---------------- ≥484px：常驻侧栏 ---------------- */
-@media (min-width: 484px) {
+/* ---------------- ≥680px：常驻侧栏 ---------------- */
+@media (min-width: 680px) {
   .sidebar {
     display: flex;
     flex-direction: column;
@@ -395,8 +407,8 @@ function submitSearch() {
   }
 }
 
-/* ---------------- <484px：顶栏 + 全屏菜单 ---------------- */
-@media (max-width: 483px) {
+/* ---------------- <680px：顶栏 + 全屏菜单 ---------------- */
+@media (width < 680px) {
   .topbar {
     position: fixed;
     top: 0;

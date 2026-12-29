@@ -1,16 +1,16 @@
 <script setup lang="ts">
 /**
  * App 壳层 —— 沿用苹果 App Store 布局策略：
- *  - ≥484px：左侧栏常驻 260px（iPad 竖屏/横屏、桌面全部保留）
+ *  - ≥680px：左侧栏常驻 260px（iPad 竖屏/横屏、桌面全部保留）
  *    用户可手动收起为 70px 图标轨道（窄屏 PC/平板场景），偏好持久化到 localStorage
- *  - <484px：侧栏收起，顶部汉堡菜单（由 SidebarNav 内部处理）
+ *  - <680px：侧栏收起，顶部汉堡菜单（由 SidebarNav 内部处理）
  *  - 内容区不设横向 padding，各 shelf / 页面头自己吃 --body-gutter
  */
 import { ref } from 'vue'
 import SidebarNav from './components/layout/SidebarNav.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
 
-/** 侧栏是否手动收起（仅 ≥484px 生效） */
+/** 侧栏是否手动收起（仅 ≥680px 生效） */
 const sidebarCollapsed = ref(false)
 
 // 读取上次偏好（SSR 安全：localStorage 不存在时默认展开）
@@ -48,7 +48,7 @@ function updateSidebarCollapsed(collapsed: boolean) {
   min-height: 100vh;
 }
 
-@media (min-width: 484px) {
+@media (min-width: 680px) {
   .content {
     margin-left: var(--sidebar-width);
     transition: margin-left 0.2s ease;
@@ -59,7 +59,7 @@ function updateSidebarCollapsed(collapsed: boolean) {
 }
 
 /* 手机端为顶部栏留出空间（顶栏高约 52px，由 SidebarNav 渲染） */
-@media (max-width: 483px) {
+@media (width < 680px) {
   .content {
     padding-top: 52px;
   }
