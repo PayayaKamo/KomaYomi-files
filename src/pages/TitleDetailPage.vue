@@ -8,6 +8,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Artwork from '../components/media/Artwork.vue'
+import DemoProjectLinks from '../components/ui/DemoProjectLinks.vue'
 import {
   KOMAYOMI_LINKS,
   chapterRange,
@@ -147,6 +148,8 @@ const infoRows = computed(() => {
       </div>
     </header>
 
+    <DemoProjectLinks v-if="title.pack.status !== 'available'" />
+
     <!-- ============ 截图横滑 ============ -->
     <section class="section shot-section">
       <h2 class="section-title">预览</h2>
@@ -279,11 +282,8 @@ const infoRows = computed(() => {
       <h2 class="section-title">打开方式</h2>
       <div class="open-card">
         <p class="open-text">
-          下载得到的是单个 <strong>.mnproj</strong> 工程文件，不是 PDF 或视频。需要
-          <a :href="KOMAYOMI_LINKS.desktop" target="_blank" rel="noopener noreferrer">KomaYomi 桌面版</a>
-          或
-          <a :href="KOMAYOMI_LINKS.mobile" target="_blank" rel="noopener noreferrer">移动版</a>
-          打开：桌面版从「文件 → 打开工程」载入，移动版在库页面导入。
+          下载后，在 KomaYomi 桌面版或在线版打开 <strong>.mnproj</strong> 工程。
+          要在手机或平板上阅读，可以从移动版的书库导入。
         </p>
         <div class="open-links">
           <a :href="KOMAYOMI_LINKS.desktop" target="_blank" rel="noopener noreferrer" class="open-link">
@@ -291,6 +291,9 @@ const infoRows = computed(() => {
           </a>
           <a :href="KOMAYOMI_LINKS.mobile" target="_blank" rel="noopener noreferrer" class="open-link">
             移动版 · GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a :href="KOMAYOMI_LINKS.reader" target="_blank" rel="noopener noreferrer" class="open-link">
+            打开在线版 <span aria-hidden="true">↗</span>
           </a>
           <RouterLink to="/guide" class="open-link">使用指南</RouterLink>
         </div>

@@ -25,6 +25,7 @@ import PosterCard from '../components/cards/PosterCard.vue'
 import EditorPickCard from '../components/cards/EditorPickCard.vue'
 import ChartRow from '../components/cards/ChartRow.vue'
 import SectionHeader from '../components/ui/SectionHeader.vue'
+import DemoProjectLinks from '../components/ui/DemoProjectLinks.vue'
 
 const route = useRoute()
 const now = new Date()
@@ -37,10 +38,10 @@ const chartSort = ref<ChartSort>('popularity')
 
 function matches(item: Title, q: string): boolean {
   if (!q) return true
-  return [item.name, item.originalName, item.romaji, item.author, ...item.tags]
-    .join(' ')
-    .toLowerCase()
-    .includes(q.toLowerCase())
+  const term = q.normalize('NFKC').toLowerCase()
+  const filename = item.pack.file.split('/').pop() ?? item.slug
+  return [item.name, item.originalName, item.romaji, item.author, item.slug, filename, item.pack.contents, ...item.tags]
+    .some((field) => field.normalize('NFKC').toLowerCase().includes(term))
 }
 
 function inCategory(item: Title): boolean {
@@ -103,10 +104,11 @@ const hasResult = computed(() => filteredTitles.value.length > 0)
   <div class="store-page">
     <header class="page-header">
       <h1 class="page-title">作品商店</h1>
-      <p v-if="query" class="page-date">搜索：{{ query }}</p>
+      <p v-if="query" class="page-date">搜索「{{ query }}」</p>
       <p v-else class="page-date">{{ dateLabel }}</p>
       <p class="page-lead">下载 .mnproj 工程文件，用 KomaYomi 打开阅读。</p>
       <p class="sample-note">评分、评论、榜单、合集与编辑精选文案均为示例内容，正式上架后替换。</p>
+      <DemoProjectLinks v-if="!query && activeCategory === 'all'" />
     </header>
 
     <nav class="category-tabs" aria-label="作品分类">
@@ -203,14 +205,14 @@ const hasResult = computed(() => filteredTitles.value.length > 0)
           <span class="step-num">1</span>
           <div>
             <h3 class="step-title">下载 .mnproj</h3>
-            <p class="step-text">在作品详情页点「下载 .mnproj」，得到单个工程文件。</p>
+            <p class="step-text">在详情页下载已上架的作品包。显示「准备中」时，可以先下载三话试读的示例工程。</p>
           </div>
         </li>
         <li class="step">
           <span class="step-num">2</span>
           <div>
             <h3 class="step-title">用 KomaYomi 打开</h3>
-            <p class="step-text">桌面版「文件 → 打开工程」，移动版在库页面导入。</p>
+            <p class="step-text">在桌面版或在线版打开工程，也可以从移动版的书库导入。</p>
           </div>
         </li>
         <li class="step">
@@ -256,7 +258,7 @@ const hasResult = computed(() => filteredTitles.value.length > 0)
 
 .sample-note {
   font: 400 11px/1.4 var(--font-family);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   margin-top: 6px;
 }
 

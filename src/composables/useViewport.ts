@@ -12,9 +12,9 @@ export type ViewportSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'
 
 const SIZE_QUERIES: Array<[ViewportSize, string]> = [
   ['xsmall', '(max-width: 414px)'],
-  ['small', '(min-width: 415px) and (width < 680px)'],
-  ['medium', '(min-width: 680px) and (max-width: 999px)'],
-  ['large', '(min-width: 1000px) and (max-width: 1259px)'],
+  ['small', '(width > 414px) and (width < 680px)'],
+  ['medium', '(min-width: 680px) and (width < 1000px)'],
+  ['large', '(min-width: 1000px) and (width < 1260px)'],
   ['xlarge', '(min-width: 1260px)'],
 ]
 

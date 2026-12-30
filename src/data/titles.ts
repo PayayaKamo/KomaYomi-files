@@ -35,6 +35,8 @@ export const KOMAYOMI_LINKS = {
   mobile: 'https://github.com/PayayaKamo/KomaYomi-mobile',
   docs: 'https://payayakamo.github.io/KomaYomi-docs/',
   online: 'https://github.com/PayayaKamo/KomaYomi-online',
+  reader: 'https://payayakamo.github.io/KomaYomi-online/',
+  demo: 'https://github.com/PayayaKamo/KomaYomi-mobile/releases/download/demo-library-v1/demo-project.mnproj',
 } as const
 
 /** 解析话号描述：'1-13' 为连续区间，'9.5' 为单话，逗号分隔 */

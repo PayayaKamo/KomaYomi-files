@@ -4,9 +4,10 @@
 
 A fully static storefront for KomaYomi `.mnproj` manga projects. It currently lists three
 titles: *Is the Order a Rabbit?* (Gochuumon wa Usagi desu ka?), *Yuru Yuri*, and *Oomuro-ke*.
-Each title maps to one `.mnproj` project file. Download the file and open it with the
-[KomaYomi desktop app](https://github.com/PayayaKamo/KomaYomi) or the
-[mobile app](https://github.com/PayayaKamo/KomaYomi-mobile) to start reading.
+Search by title, author, tag, included chapter or project filename. While individual packs are
+being prepared, [download the combined demo](https://github.com/PayayaKamo/KomaYomi-mobile/releases/download/demo-library-v1/demo-project.mnproj)
+with one chapter per title (30 pages, 65.4 MiB) or open the demo in the
+[online reader](https://payayakamo.github.io/KomaYomi-online/).
 
 - Repository: <https://github.com/PayayaKamo/KomaYomi-files>
 - The UI follows an Apple App Store-inspired design language (tokens.css / SidebarNav /
@@ -26,7 +27,7 @@ Each title maps to one `.mnproj` project file. Download the file and open it wit
 | `/guide` | Usage guide: what `.mnproj` is, platform links, FAQ. |
 | `/` | Redirects to `/store`. |
 
-Download buttons are only enabled after a title pack has been published; until then they show
+Individual download buttons are enabled after a title pack has been published. Until then they show
 "准备中" (preparing) and are disabled. Ratings, reviews, charts, collections, and editor's pick
 copy on the site are sample content and are labeled as such in the UI.
 

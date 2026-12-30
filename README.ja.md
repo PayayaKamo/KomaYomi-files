@@ -3,9 +3,10 @@
 [English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
 
 KomaYomi 向け `.mnproj` 作品ストアです。完全な静的サイトで、現在は『ご注文はうさぎですか？』
-『ゆるゆり』『大室家』の 3 作品を掲載しています。各作品は 1 つの `.mnproj` プロジェクト
-ファイルに対応しており、ダウンロード後に [KomaYomi デスクトップ版](https://github.com/PayayaKamo/KomaYomi)
-または [モバイル版](https://github.com/PayayaKamo/KomaYomi-mobile) で開けばそのまま読めます。
+『ゆるゆり』『大室家』の 3 作品を掲載しています。作品名、作者、タグ、収録話数、ファイル名で検索できます。
+作品別のパックは準備中です。各作品から 1 話ずつ収録した
+[サンプル](https://github.com/PayayaKamo/KomaYomi-mobile/releases/download/demo-library-v1/demo-project.mnproj)
+（全 30 ページ、約 65.4 MiB）をダウンロードするか、[オンライン版](https://payayakamo.github.io/KomaYomi-online/) でお試しください。
 
 - リポジトリ：<https://github.com/PayayaKamo/KomaYomi-files>
 - Apple App Store 風のデザイン言語を踏襲しています（tokens.css / SidebarNav / PosterCard /
@@ -25,7 +26,7 @@ KomaYomi 向け `.mnproj` 作品ストアです。完全な静的サイトで、
 | `/guide` | 使い方ガイド：`.mnproj` とは何か、各プラットフォームへの入口、FAQ |
 | `/` | `/store` へリダイレクト |
 
-ダウンロードボタンは作品パックの公開後だけ有効になります。未公開の間は「準備中」と表示され、
+作品別のダウンロードボタンはパックの公開後に有効になります。未公開の間は「準備中」と表示され、
 無効化されます。画面上の評価、レビュー、ランキング、コレクション、編集部おすすめの文言は
 すべてサンプルで、UI 上に対応する注記があります。
 

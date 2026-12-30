@@ -2,9 +2,10 @@
 
 [English](README.md) | **简体中文** | [日本語](README.ja.md)
 
-KomaYomi 的 `.mnproj` 作品商店，纯静态站点。当前上架点兔、摇曳百合、大室家三部作品，
-每部作品对应一个 `.mnproj` 工程文件，下载后用 [KomaYomi](https://github.com/PayayaKamo/KomaYomi)
-桌面版或 [移动版](https://github.com/PayayaKamo/KomaYomi-mobile) 打开即可阅读。
+KomaYomi 的 `.mnproj` 作品商店，纯静态站点。可按作品名、作者、标签、收录话号或文件名搜索。
+点兔、摇曳百合、大室家的单独工程包仍在准备中。可在商店首页、详情页和使用指南下载
+[三话合并示例](https://github.com/PayayaKamo/KomaYomi-mobile/releases/download/demo-library-v1/demo-project.mnproj)
+（30 页，约 65.4 MiB），也可以在[在线版](https://payayakamo.github.io/KomaYomi-online/)选择「打开演示工程」。
 
 - 仓库：<https://github.com/PayayaKamo/KomaYomi-files>
 - 视觉沿用苹果 App Store 式设计语言（tokens.css / SidebarNav / PosterCard / SectionHeader /
@@ -24,7 +25,7 @@ KomaYomi 的 `.mnproj` 作品商店，纯静态站点。当前上架点兔、摇
 | `/guide` | 使用指南：什么是 `.mnproj`、各平台入口、常见问题 |
 | `/` | 重定向到 `/store` |
 
-下载按钮只在作品包上架后可用；未上架时显示「准备中」并禁用。页面上的评分、评论、
+单独作品包的下载按钮在上架后可用，未上架时显示「准备中」并禁用。页面上的评分、评论、
 榜单、合集与编辑精选文案均为示例内容，界面上有对应小字说明。
 
 ## 数据维护

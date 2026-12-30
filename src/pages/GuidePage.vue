@@ -1,37 +1,47 @@
 <script setup lang="ts">
 /** 使用指南 —— /guide：说明 .mnproj 与 KomaYomi 各端的关系及常见疑问 */
 import { KOMAYOMI_LINKS } from '../data/titles'
+import DemoProjectLinks from '../components/ui/DemoProjectLinks.vue'
 
 const platforms = [
   {
-    name: 'KomaYomi 桌面版',
+    name: '在线版',
+    url: KOMAYOMI_LINKS.reader,
+    text: '在浏览器里打开工程、手动切格、写笔记。可下载工程副本，也能导出 HTML、PNG 和生词表 CSV。',
+  },
+  {
+    name: '桌面版',
     url: KOMAYOMI_LINKS.desktop,
-    text: 'Electron 应用。启动后从「文件 → 打开工程」选择 .mnproj；保存会写回同一个工程文件。',
+    text: '可从图片文件夹创建工程、自动切格、调整格框。保存时可写回已链接的工程，也可另存副本。',
   },
   {
-    name: 'KomaYomi 移动版',
+    name: 'Android / iOS',
     url: KOMAYOMI_LINKS.mobile,
-    text: 'Android 应用。在库页面导入 .mnproj，界面与桌面版保持一致，四格对照阅读可用。',
+    text: '导入后可离线逐格阅读、并排或叠加对照，在本机副本里编辑笔记和图钉。Android 可安装 APK，iPhone 和 iPad 需用 Mac 构建并签名。',
   },
   {
-    name: 'KomaYomi 在线版',
-    url: KOMAYOMI_LINKS.online,
-    text: '纯浏览器版本，导入 .mnproj 后数据保存在浏览器本地，不依赖服务端。',
+    name: '鸿蒙 NEXT',
+    url: `${KOMAYOMI_LINKS.mobile}/tree/main/harmony`,
+    text: '仅支持含图片的打包工程。可离线对照阅读、查看已有笔记和图钉，暂不支持编辑或导出工程。预览版 HAP 需开发签名才能在真机运行。',
   },
 ]
 
 const faqs = [
   {
     q: '为什么下载按钮显示「准备中」？',
-    a: '作品包尚未上架。上架后按钮会变成「下载 .mnproj」，当前不会跳转到空链接。',
+    a: '这部作品的单独工程包尚未上架。可在本页下载「三话试读」的示例工程。详情页的卷话目录供查阅，实际可读的章节以「包内收录」为准。',
   },
   {
-    q: '下载后打不开怎么办？',
-    a: '.mnproj 是 KomaYomi 的工程文件，不能直接用图片查看器或解压软件阅读。请安装 KomaYomi 后从应用内导入。',
+    q: '在线版换工程前，怎么保留笔记？',
+    a: '在线版在当前浏览器中只保留一个工作区。先保存本页，再选「文件 → 另存为工程…」，勾选「包含图片（打包模式）」并下载 .mnproj。清除网站数据前也请先下载副本。',
   },
   {
-    q: '章节标题为什么只有话号？',
-    a: '未核实的章节标题不写入数据，避免编造。详情页只保证显示话号，以及包内实际收录的那一话。',
+    q: '手机上的笔记能带回电脑吗？',
+    a: 'Android 和 iOS 主分支源码版可在工程目录点「导出工程副本」，选打包工程，把含图片和已保存笔记的 .mnproj 传回电脑。Mobile v0.3.0 不支持导出，卸载应用或移除工程前请另行备份重要笔记。',
+  },
+  {
+    q: '如何继续上次阅读？',
+    a: '在同一设备上打开原来的工程，点「继续阅读」。在线版请使用同一浏览器的原工作区。阅读位置、书签和复习进度保存在本机，不随工程副本转移。',
   },
   {
     q: '封面和页面素材来自哪里？',
@@ -44,14 +54,16 @@ const faqs = [
   <div class="guide-page">
     <header class="page-header">
       <h1 class="page-title">使用指南</h1>
-      <p class="page-lead">作品商店下载的是 .mnproj 工程文件，需要 KomaYomi 打开。</p>
+      <p class="page-lead">第一次试读，可以直接打开在线版。想在手机或平板上离线读，先下载示例工程。</p>
     </header>
+
+    <DemoProjectLinks />
 
     <section class="section">
       <h2 class="section-title">什么是 .mnproj</h2>
       <p class="body-text">
-        每部作品被打包为单个 .mnproj 工程，里面包含页面图片、分格数据、语言对照与笔记层。
-        它不是一个可以直接双击阅读的 PDF：需要导入 KomaYomi，才能使用对照视图、切格工作台与笔记功能。
+        .mnproj 是 KomaYomi 的工程文件，记录页序、分格和笔记。打包工程自带图片，适合跨设备阅读。
+        引用工程还需要原图文件夹，打开时按提示选择该目录。
       </p>
     </section>
 
@@ -70,14 +82,23 @@ const faqs = [
           <p class="platform-text">{{ p.text }}</p>
         </a>
       </div>
+      <p class="body-text version-note">
+        Mobile v0.3.0 可以继续上次阅读。切换选页布局、添加书签和复习需要从主分支构建。
+        Android 和 iOS 源码版还可导出工程副本。
+        <a
+          :href="`${KOMAYOMI_LINKS.docs}zh/guide/mobile.html#install`"
+          target="_blank"
+          rel="noopener noreferrer"
+        >查看移动端安装说明 ↗</a>
+      </p>
     </section>
 
     <section class="section">
       <h2 class="section-title">下载后怎么读</h2>
       <ol class="steps">
-        <li class="step">打开作品详情页，点「下载 .mnproj」，记住文件保存位置。</li>
-        <li class="step">启动 KomaYomi，从文件菜单或库页面导入该工程。</li>
-        <li class="step">进入对照视图，按语言顺序并排查看日 / 中 / 英页面，随时添加笔记。</li>
+        <li class="step">保留下载的 .mnproj 文件原样，无需解压。要在手机或平板上读，请先把文件传到设备上。</li>
+        <li class="step">桌面版从「文件」菜单打开工程，移动版在书库点「打开工程…」。在线版选「打开工程」，选中文件后点「在此浏览器中打开」。</li>
+        <li class="step">选择卷、话和页面。先看一种语言的原版，再切到对照阅读核对译文。移动端可读已有分格，需要调整格框时请用桌面版或在线版。</li>
       </ol>
       <RouterLink to="/store" class="back-link">回到作品商店</RouterLink>
     </section>
@@ -128,16 +149,19 @@ const faqs = [
   max-width: 720px;
 }
 
-.platform-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.version-note {
+  margin-top: 12px;
+  font-size: 14px;
 }
 
-@media (min-width: 800px) {
-  .platform-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.version-note a {
+  color: var(--key-color);
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
 }
 
 .platform-card {

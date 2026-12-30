@@ -71,7 +71,8 @@ function submitSearch() {
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="搜索作品、作者、标签"
+        aria-label="搜索作品、作者、标签、收录话号或文件名"
+        placeholder="搜索作品、作者、话号"
         @keyup.enter="submitSearch"
       />
     </div>
@@ -178,7 +179,8 @@ function submitSearch() {
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="搜索作品、作者、标签"
+              aria-label="搜索作品、作者、标签、收录话号或文件名"
+              placeholder="搜索作品、作者、话号"
               @keyup.enter="submitSearch"
             />
           </div>
